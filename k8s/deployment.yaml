@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-registration
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: event-registration
+  template:
+    metadata:
+      labels:
+        app: event-registration
+    spec:
+      containers:
+        - name: web
+          image: YOUR_DOCKERHUB_USER/department-event-registration:v1.0.1
+          ports:
+            - containerPort: 8000
+          env:
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: event-registration-secret
+                  key: SECRET_KEY
+          envFrom:
+            - configMapRef:
+                name: event-registration-config
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: event-registration
+spec:
+  selector:
+    app: event-registration
+  ports:
+    - port: 80
+      targetPort: 8000
+  type: NodePort
