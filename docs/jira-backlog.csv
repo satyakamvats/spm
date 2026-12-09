@@ -1,0 +1,37 @@
+Issue Type,Issue ID,Summary,Epic,Parent ID,Description,Acceptance Criteria,Story Points,Priority,Assignee
+Epic,ERS-AUTH,Authentication and Roles,,,,,,High,
+Epic,ERS-EVENT,Event Management,,,,,,High,
+Epic,ERS-REG,Registration,,,,,,High,
+Epic,ERS-NOTIFY,Notifications,,,,,,Medium,
+Epic,ERS-ADMIN,Admin Dashboard,,,,,,Medium,
+Epic,ERS-DEVOPS,DevOps and Release,,,,,,High,
+Story,ERS-1,Signup and login,ERS-AUTH,,As a student I can create an account and log in,Valid account works; weak password and duplicate email are rejected,3,High,Member 1
+Task,ERS-1-T1,Create signup form and validation,ERS-AUTH,ERS-1,Implement student signup inputs and validation,,,High,Member 1
+Task,ERS-1-T2,Implement password hashing,ERS-AUTH,ERS-1,Hash passwords before persistence,,,High,Member 1
+Story,ERS-2,Role authorization,ERS-AUTH,,As a system I protect role-specific actions,Unauthenticated users are redirected and wrong roles are denied,3,High,Member 1
+Task,ERS-2-T1,Add session lookup and decorators,ERS-AUTH,ERS-2,Protect routes by role,,,High,Member 1
+Story,ERS-3,Create and edit events,ERS-EVENT,,As an organizer I can create and edit events,Required fields positive seats and valid deadline are enforced,5,High,Member 2
+Task,ERS-3-T1,Add event form and validation,ERS-EVENT,ERS-3,Create and edit event form,,,High,Member 2
+Task,ERS-3-T2,Test date and capacity rules,ERS-EVENT,ERS-3,Validate invalid event inputs,,,High,Member 2
+Story,ERS-4,Browse and cancel events,ERS-EVENT,,As an organizer I can cancel an event,Cancelled events remain visible and reject registration,3,Medium,Member 2
+Task,ERS-4-T1,Add event board,ERS-EVENT,ERS-4,Display events and status,,,Medium,Member 2
+Task,ERS-4-T2,Add cancellation action,ERS-EVENT,ERS-4,Cancel owned events,,,Medium,Member 2
+Story,ERS-5,Register for an event,ERS-REG,,As a student I can reserve an event seat,Duplicate full and late registrations are rejected,5,High,Member 3
+Task,ERS-5-T1,Create registration route,ERS-REG,ERS-5,Insert valid registration,,,High,Member 3
+Task,ERS-5-T2,Validate deadline capacity and duplicates,ERS-REG,ERS-5,Enforce registration rules,,,High,Member 3
+Task,ERS-5-T3,Add registration tests,ERS-REG,ERS-5,Cover normal and edge cases,,,High,Member 3
+Story,ERS-6,Unregister and confirmation,ERS-REG,,As a student I can unregister and receive feedback,Registration is removed and success feedback is shown,3,Medium,Member 3
+Task,ERS-6-T1,Add unregister action,ERS-REG,ERS-6,Remove current student's registration,,,Medium,Member 3
+Task,ERS-6-T2,Create notification record,ERS-NOTIFY,ERS-6,Create in-app confirmation,,,Medium,Member 3
+Story,ERS-7,View confirmation notifications,ERS-NOTIFY,,As a student I can view confirmation notifications,Notifications show event and timestamp,3,Medium,Member 3
+Task,ERS-7-T1,Display notification list,ERS-NOTIFY,ERS-7,Render current user's notifications,,,Medium,Member 3
+Story,ERS-8,Attendee list and CSV export,ERS-ADMIN,,As an organizer I can inspect and export attendees,Only owner/admin can access a CSV with attendee details,5,Medium,Member 4
+Task,ERS-8-T1,Render attendee table,ERS-ADMIN,ERS-8,Show registered students,,,Medium,Member 4
+Task,ERS-8-T2,Generate CSV download,ERS-ADMIN,ERS-8,Export name email and timestamp,,,Medium,Member 4
+Story,ERS-9,Automated tests and health check,ERS-DEVOPS,,As a team I can verify each release,Tests pass and health endpoint responds,5,High,Member 4
+Task,ERS-9-T1,Run pytest and publish JUnit,ERS-DEVOPS,ERS-9,Publish automated test report,,,High,Member 4
+Task,ERS-9-T2,Add health endpoint,ERS-DEVOPS,ERS-9,Support deployment readiness,,,High,Member 4
+Story,ERS-10,CI/CD deployment,ERS-DEVOPS,,As a team I can build and deploy a versioned release,Jenkins builds pushes and deploys a tagged image,5,High,Member 4
+Task,ERS-10-T1,Build Docker image,ERS-DEVOPS,ERS-10,Build v1.0 build image,,,High,Member 4
+Task,ERS-10-T2,Push to Docker Hub,ERS-DEVOPS,ERS-10,Push version and latest tags,,,High,Member 4
+Task,ERS-10-T3,Deploy to Kubernetes,ERS-DEVOPS,ERS-10,Apply manifests and verify rollout,,,High,Member 4

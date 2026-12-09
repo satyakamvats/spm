@@ -16,7 +16,11 @@ Run `docker build -t YOUR_DOCKERHUB_USER/department-event-registration:v1.0.1 .`
 
 ## Kubernetes
 
-Run `minikube start`, build the image, run `minikube image load IMAGE:TAG`, then `kubectl apply -f k8s/secret.example.yaml`, `kubectl apply -f k8s/`, `kubectl rollout status deployment/event-registration`, and `minikube service event-registration`. Replace the image name first. Render fallback: build `pip install -r requirements.txt`; start `gunicorn --bind 0.0.0.0:$PORT wsgi:app`; set `SECRET_KEY`.
+Run `minikube start`, build the image, run `minikube image load IMAGE:TAG`, then apply the Secret, PVC and manifests, run `kubectl rollout status deployment/event-registration`, and use `minikube service event-registration`. The PVC keeps SQLite data across normal pod replacement. Replace the image name first. Render fallback: build `pip install -r requirements.txt`; start `gunicorn --bind 0.0.0.0:$PORT wsgi:app`; set `SECRET_KEY`.
+
+## Jenkins
+
+Run Jenkins in Docker with `docker compose -f docker-compose.jenkins.yml build` and `docker compose -f docker-compose.jenkins.yml up -d`. Open `http://localhost:8081` and follow `docs/jenkins-setup.md` for plugins, credentials, GitHub webhook and pipeline configuration. The pipeline uses `v1.0.<BUILD_NUMBER>` image tags.
 
 ## Viva Q&A
 
@@ -31,3 +35,4 @@ Run `minikube start`, build the image, run `minikube image load IMAGE:TAG`, then
 - Create the Jenkins job, credentials and webhook from `docs/jenkins-setup.md`.
 - Push the versioned Docker image and deploy the Kubernetes manifests.
 - Capture the screenshots listed in `REPORT.md`. This workspace cannot create accounts, teammate commits, external webhooks or real screenshots.
+- Complete the Jira WBS, story map, Planning Poker and SDLC evidence using `docs/abl2-plan.md`, `docs/jira-backlog.csv` and `docs/evidence-checklist.md`.

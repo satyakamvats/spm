@@ -1,8 +1,8 @@
-# Department Event Registration System ABL 1 Plan
+# Department Event Registration System Integrated ABL 1 and ABL 2 Plan
 
 ## Scope and assumptions
 
-This plan implements ABL 1 for the Department Event Registration System. ABL 2 is not implemented, but the repository is organised so that its Jira epics, stories and tasks can be linked later. The application is intentionally a small, explainable micro-project for a four-student team.
+This plan covers both ABL 1 and ABL 2 for the Department Event Registration System. ABL 1 is the AI-assisted implementation and DevOps delivery activity. ABL 2 uses the same baseline for Jira WBS, user stories, story mapping, Planning Poker and SDLC tracking. The application is intentionally a small, explainable micro-project for a four-student team.
 
 Assumptions:
 
@@ -11,10 +11,11 @@ Assumptions:
 - The first registered account is not automatically an administrator. Admin access is created with the documented seed command or environment variable.
 - Local Kubernetes uses Minikube or kind. A free Render deployment is documented as a fallback.
 - The team will replace the sample names and USNs in `docs/contributions.md` before submitting the report.
+- Real GitHub, Jira, Jenkins, Docker Hub and teammate evidence must be captured by the team; no fabricated screenshots are acceptable.
 
 ## Architecture and technology choices
 
-The system uses a modular Flask application with a SQLite database. Routes expose HTML pages and JSON API endpoints. A service layer owns registration rules, while SQLAlchemy models own persistence. Flask-Login handles sessions and Werkzeug handles password hashing. Pytest covers unit and API behaviour.
+The system uses a modular Flask application with a SQLite database. Routes expose HTML pages and JSON API endpoints. Python's `sqlite3` module owns persistence, session handling is implemented with Flask sessions, and Werkzeug handles password hashing. Pytest covers unit and API behaviour.
 
 The deployment path is:
 
@@ -80,6 +81,12 @@ All members review at least one pull request and participate in integration. The
 | Team collaboration | 3 | GitHub setup 0.5, branch/PR/review evidence 1.5, report/viva/demo preparation 1 |
 | **Total** | **13** | ABL 1 |
 
+## ABL 2 plan
+
+Create the ERS Jira Scrum project with six epics, stories and tasks from `docs/jira-backlog.csv`. Use the workflow Backlog, Selected for Development, In Progress, Code Review, Testing and Done. Build the WBS, story map and three release slices. Conduct Planning Poker with all four members using Fibonacci cards and record final consensus. Link Jira stories to GitHub issues, branches, commits, PRs, Jenkins builds, Docker tags and Kubernetes rollouts.
+
+The detailed ABL 2 procedure and evidence requirements are in `docs/abl2-plan.md` and `docs/evidence-checklist.md`.
+
 ## Definition of done
 
 - Core roles and event registration edge cases work through the UI and API.
@@ -87,3 +94,6 @@ All members review at least one pull request and participate in integration. The
 - `PLAN.md`, SRS/SDS/UML, user stories, AI usage, contributions, report scaffold, Git/GitHub guidance, Docker, Jenkins and Kubernetes files are present.
 - The test suite passes locally and the Docker build is attempted and reported honestly.
 - Any account creation, webhook setup, teammate commits, screenshots, Docker Hub push, or cloud deployment that cannot be performed from this workspace is listed under `MANUAL STEPS FOR ME`.
+- A Kubernetes PersistentVolumeClaim is mounted at `/app/instance` so SQLite data survives normal pod replacement.
+- Jenkins can run through the Docker setup in `ci/jenkins/README.md`.
+- Jira WBS, story map, Planning Poker and SDLC evidence are collected for ABL 2.

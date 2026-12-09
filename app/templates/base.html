@@ -1,1 +1,37 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Department Event Registration</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body><header><a class="brand" href="{{ url_for('events.list_events') }}">Department Events</a><nav>{% if current_user %}<span>{{ current_user['name'] }} ({{ current_user['role'] }})</span><a href="{{ url_for('registrations.notifications') }}">Notifications</a>{% if current_user['role'] in ['organizer','admin'] %}<a href="{{ url_for('events.create_event') }}">Create event</a>{% endif %}<form method="post" action="{{ url_for('auth.logout') }}"><button>Logout</button></form>{% else %}<a href="{{ url_for('auth.login') }}">Login</a><a href="{{ url_for('auth.signup') }}">Sign up</a>{% endif %}</nav></header><main>{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main></body></html>
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#243b7a">
+  <title>{% block title %}Department Events{% endblock %} | SIT CSE</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="{{ url_for('events.list_events') }}" aria-label="SIT CSE Department Events home">
+          <span class="brand-mark">S</span>
+          <span><strong>SIT CSE</strong><small>Department Events</small></span>
+        </a>
+        <button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle><span></span><span></span><span></span></button>
+        <nav class="main-nav" data-main-nav>
+          <a href="{{ url_for('events.list_events') }}" class="nav-link">Explore events</a>
+          {% if current_user %}
+            <a href="{{ url_for('registrations.notifications') }}" class="nav-link">Notifications</a>
+            {% if current_user['role'] in ['organizer', 'admin'] %}<a href="{{ url_for('events.create_event') }}" class="nav-link">Create event</a>{% endif %}
+            <span class="nav-divider"></span>
+            <div class="user-menu"><span class="avatar">{{ current_user['name'][0]|upper }}</span><span class="user-summary"><strong>{{ current_user['name'] }}</strong><small>{{ current_user['role']|capitalize }}</small></span><form method="post" action="{{ url_for('auth.logout') }}"><button class="text-button" type="submit">Log out</button></form></div>
+          {% else %}<a href="{{ url_for('auth.login') }}" class="nav-link">Log in</a><a href="{{ url_for('auth.signup') }}" class="button button-primary button-small">Create account</a>{% endif %}
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="theme-icon">◐</span><span>Theme</span></button>
+        </nav>
+      </div>
+    </header>
+    <div class="toast-stack" data-toast-stack>{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="toast toast-{{ category }}" role="status"><span class="toast-dot"></span><span>{{ message }}</span><button type="button" class="toast-close" aria-label="Dismiss">×</button></div>{% endfor %}{% endwith %}</div>
+    <main class="page-content">{% block content %}{% endblock %}</main>
+    <footer class="site-footer"><div><span class="footer-brand">SIT CSE</span><span>Department Event Registration System</span></div><span>Built for a connected campus · 2026–27</span></footer>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

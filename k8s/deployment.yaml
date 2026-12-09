@@ -32,6 +32,13 @@ spec:
               port: 8000
             initialDelaySeconds: 5
             periodSeconds: 10
+          volumeMounts:
+            - name: event-data
+              mountPath: /app/instance
+      volumes:
+        - name: event-data
+          persistentVolumeClaim:
+            claimName: event-registration-data
 ---
 apiVersion: v1
 kind: Service

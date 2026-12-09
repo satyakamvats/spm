@@ -1,0 +1,14 @@
+services:
+  jenkins:
+    build:
+      context: .
+      dockerfile: ci/jenkins/Dockerfile
+    container_name: ers-jenkins
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins-home:/var/jenkins_home
+volumes:
+  jenkins-home:

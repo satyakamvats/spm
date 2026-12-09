@@ -2,7 +2,7 @@
 
 ## Design
 
-Flask blueprints separate authentication, event management, registration/notification and admin/export concerns. SQLite persists users, events, registrations and notifications. The browser calls HTML routes for the main workflow and `/api/events` for a small JSON API. Registration validation is performed before insertion and reinforced by the database unique constraint.
+Flask blueprints separate authentication, event management, registration/notification and admin/export concerns. SQLite persists users, events, registrations and notifications through Python's built-in `sqlite3` module. Werkzeug provides password hashing. The browser calls HTML routes for the main workflow and `/api/events` for a small JSON API. Registration validation is performed before insertion and reinforced by the database unique constraint.
 
 ## UML diagrams
 

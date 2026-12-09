@@ -32,6 +32,50 @@ Pytest tests signup, health checks, successful registration, duplicate registrat
 10. Docker image/container — `[SCREENSHOT PLACEHOLDER]`
 11. Kubernetes pods/service/browser — `[SCREENSHOT PLACEHOLDER]`
 
+## GitHub collaboration evidence
+
+Insert one evidence subsection for each member. Each subsection must show the member's own GitHub identity, feature branch, at least two commits, pull request, linked ERS issue, review comment, response and merged result.
+
+Member 1 evidence: `[SCREENSHOT PLACEHOLDER]`
+
+Member 2 evidence: `[SCREENSHOT PLACEHOLDER]`
+
+Member 3 evidence: `[SCREENSHOT PLACEHOLDER]`
+
+Member 4 evidence: `[SCREENSHOT PLACEHOLDER]`
+
+## Jira WBS and SDLC evidence
+
+Insert screenshots of the ERS project, six epics, the Epic to Story to Task hierarchy, story acceptance criteria, assignees, story points, sprint board and issue history. Add one traceability example showing a Jira story linked to a GitHub issue, branch, pull request, Jenkins build, Docker tag and Kubernetes rollout.
+
+Jira project: `[SCREENSHOT PLACEHOLDER]`
+
+WBS hierarchy: `[SCREENSHOT PLACEHOLDER]`
+
+Sprint board: `[SCREENSHOT PLACEHOLDER]`
+
+SDLC traceability: `[SCREENSHOT PLACEHOLDER]`
+
+## Story mapping and Planning Poker
+
+Insert the complete story map with the Discover events, Manage events, Register, Receive confirmation, Manage attendance, and Deploy and maintain backbone. Show the three release slices.
+
+Story map: `[SCREENSHOT PLACEHOLDER]`
+
+Planning Poker participation with all four members: `[SCREENSHOT PLACEHOLDER]`
+
+Initial estimates and discussion: `[SCREENSHOT PLACEHOLDER]`
+
+Final consensus and Jira update: `[SCREENSHOT PLACEHOLDER]`
+
+## AI usage validation
+
+AI was used for architecture suggestions, code drafts, test ideas, documentation and UI refinement. The team validated generated output by running tests, reviewing authorization and registration rules, checking deployment manifests, and manually demonstrating the application. The complete activity log is maintained in `docs/ai-usage.md`.
+
+## Limitations and future work
+
+SQLite with one Kubernetes replica is sufficient for this classroom demonstration. A production deployment should use PostgreSQL, a managed secret store, real email delivery, HTTPS ingress, stronger audit logging and automated backups. The current Kubernetes PVC preserves data across normal pod replacement, but deleting the Minikube cluster deletes the local demonstration data.
+
 ## Conclusion
 
 The project demonstrates a working, modular event registration workflow and a reproducible path from story IDs through GitHub, Jenkins, Docker and Kubernetes. Submission work remaining is evidence collection, actual member records and external account/webhook setup.

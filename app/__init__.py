@@ -1,6 +1,7 @@
 import os
+import click
 from flask import Flask
-from .db import close_db, init_db
+from .db import close_db, get_db, init_db
 
 
 def create_app(test_config=None):
@@ -19,6 +20,18 @@ def create_app(test_config=None):
     @app.cli.command("init-db")
     def init_db_command():
         init_db(); print("Database initialised.")
+
+    @app.cli.command("create-user")
+    @click.option("--name", prompt=True)
+    @click.option("--email", prompt=True)
+    @click.option("--role", type=click.Choice(["student", "organizer", "admin"]), default="organizer")
+    @click.option("--password", prompt=True, hide_input=True, confirmation_prompt=True)
+    def create_user_command(name, email, role, password):
+        from werkzeug.security import generate_password_hash
+        db = get_db()
+        db.execute("INSERT INTO users(name,email,password_hash,role) VALUES(?,?,?,?)", (name, email.lower().strip(), generate_password_hash(password), role))
+        db.commit()
+        print(f"Created {role} user: {email}")
 
     @app.get("/health")
     def health():
