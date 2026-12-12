@@ -1,24 +1,106 @@
-# Software Requirements Specification
+# \# Software Requirements Specification
 
-## Purpose
+# 
 
-The Department Event Registration System lets students discover department events and register for available seats. Organizers and faculty manage their own events; administrators can manage and audit all events.
+# \## 1. Purpose
 
-## Functional requirements
+# 
 
-1. A user can sign up as a student and log in securely.
-2. Organizer/faculty and admin users can create, edit and cancel events.
-3. Users can browse event title, description, venue, date, deadline and capacity.
-4. A student can register once, unregister, and receive an in-app confirmation.
-5. The system rejects registrations after the deadline, for cancelled events, or when seats are full.
-6. Organizers/admins can view attendees and download a CSV export.
-7. The health endpoint exposes service availability for deployment probes.
+# The Department Event Registration System enables students to discover department events and register for available seats. Organizers and administrators can manage events, monitor registrations and access attendee information.
 
-## Non-functional requirements
+# 
 
-- Security: passwords are hashed; protected actions require a session and role check.
-- Reliability: database uniqueness and validation prevent duplicate registrations and invalid capacity.
-- Usability: the UI is responsive, simple, and gives actionable feedback.
-- Maintainability: modules separate authentication, events, registration rules and administration.
-- Portability: the app runs locally, in Docker Compose, and on Kubernetes.
-- Testability: unit/API tests cover happy paths and edge cases.
+# \## 2. Functional Requirements
+
+# 
+
+# \### Authentication and Roles
+
+# 1\. Students can create accounts and log in securely.
+
+# 2\. The system protects role-specific actions using session and authorization checks.
+
+# 
+
+# \### Event Management
+
+# 3\. Organizers can create and edit events.
+
+# 4\. Organizers can browse, manage and cancel their events.
+
+# 5\. Cancelled events remain visible but cannot accept registrations.
+
+# 
+
+# \### Registration
+
+# 6\. Students can register for available events.
+
+# 7\. The system rejects duplicate, late and full-capacity registrations.
+
+# 8\. Students can unregister from events and receive feedback.
+
+# 
+
+# \### Notifications
+
+# 9\. The system creates confirmation notifications for relevant registration actions.
+
+# 10\. Students can view notifications with event information and timestamps.
+
+# 
+
+# \### Administration
+
+# 11\. Organizers and administrators can view attendee information.
+
+# 12\. Authorized users can export attendee information as a CSV file.
+
+# 
+
+# \### DevOps and Monitoring
+
+# 13\. The system provides a health endpoint for availability checks.
+
+# 14\. Automated tests verify application functionality.
+
+# 15\. Jenkins builds and deploys a versioned Docker image to Kubernetes.
+
+# 
+
+# \## 3. Non-Functional Requirements
+
+# 
+
+# \- \*\*Security:\*\* Passwords are hashed; protected actions require session and role checks.
+
+# \- \*\*Reliability:\*\* Database constraints and validation prevent duplicate registrations and invalid capacity.
+
+# \- \*\*Usability:\*\* The interface provides clear feedback and supports common screen sizes.
+
+# \- \*\*Maintainability:\*\* Application modules separate authentication, events, registration and administration.
+
+# \- \*\*Portability:\*\* The application can run locally, in Docker and on Kubernetes.
+
+# \- \*\*Testability:\*\* Automated tests cover normal workflows and important edge cases.
+
+# 
+
+# \## 4. Technology Stack
+
+# 
+
+# \- Backend: Python and Flask
+
+# \- Database: SQLite
+
+# \- Frontend: HTML, CSS and JavaScript
+
+# \- Testing: pytest
+
+# \- Containerization: Docker
+
+# \- CI/CD: Jenkins
+
+# \- Orchestration: Kubernetes using Minikube for local deployment
+
