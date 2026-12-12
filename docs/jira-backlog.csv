@@ -1,4 +1,4 @@
-Issue Type,Issue ID,Summary,Epic,Parent ID,Description,Acceptance Criteria,Story Points,Priority,Assignee
+﻿Issue Type,Issue ID,Summary,Epic,Parent ID,Description,Acceptance Criteria,Story Points,Priority,Assignee
 Epic,ERS-AUTH,Authentication and Roles,,,,,,High,
 Epic,ERS-EVENT,Event Management,,,,,,High,
 Epic,ERS-REG,Registration,,,,,,High,
@@ -25,13 +25,13 @@ Task,ERS-6-T1,Add unregister action,ERS-REG,ERS-6,Remove current student's regis
 Task,ERS-6-T2,Create notification record,ERS-NOTIFY,ERS-6,Create in-app confirmation,,,Medium,Member 3
 Story,ERS-7,View confirmation notifications,ERS-NOTIFY,,As a student I can view confirmation notifications,Notifications show event and timestamp,3,Medium,Member 3
 Task,ERS-7-T1,Display notification list,ERS-NOTIFY,ERS-7,Render current user's notifications,,,Medium,Member 3
-Story,ERS-8,Attendee list and CSV export,ERS-ADMIN,,As an organizer I can inspect and export attendees,Only owner/admin can access a CSV with attendee details,5,Medium,Member 4
-Task,ERS-8-T1,Render attendee table,ERS-ADMIN,ERS-8,Show registered students,,,Medium,Member 4
-Task,ERS-8-T2,Generate CSV download,ERS-ADMIN,ERS-8,Export name email and timestamp,,,Medium,Member 4
-Story,ERS-9,Automated tests and health check,ERS-DEVOPS,,As a team I can verify each release,Tests pass and health endpoint responds,5,High,Member 4
-Task,ERS-9-T1,Run pytest and publish JUnit,ERS-DEVOPS,ERS-9,Publish automated test report,,,High,Member 4
-Task,ERS-9-T2,Add health endpoint,ERS-DEVOPS,ERS-9,Support deployment readiness,,,High,Member 4
-Story,ERS-10,CI/CD deployment,ERS-DEVOPS,,As a team I can build and deploy a versioned release,Jenkins builds pushes and deploys a tagged image,5,High,Member 4
-Task,ERS-10-T1,Build Docker image,ERS-DEVOPS,ERS-10,Build v1.0 build image,,,High,Member 4
-Task,ERS-10-T2,Push to Docker Hub,ERS-DEVOPS,ERS-10,Push version and latest tags,,,High,Member 4
-Task,ERS-10-T3,Deploy to Kubernetes,ERS-DEVOPS,ERS-10,Apply manifests and verify rollout,,,High,Member 4
+Story,ERS-8,Attendee list and CSV export,ERS-ADMIN,,As an organizer I can inspect and export attendees,Only owner/admin can access a CSV with attendee details,5,Medium,Member 1
+Task,ERS-8-T1,Render attendee table,ERS-ADMIN,ERS-8,Show registered students,,,Medium,Member 1
+Task,ERS-8-T2,Generate CSV download,ERS-ADMIN,ERS-8,Export name email and timestamp,,,Medium,Member 1
+Story,ERS-9,Automated tests and health check,ERS-DEVOPS,,As a team I can verify each release,Tests pass and health endpoint responds,5,High,Member 1
+Task,ERS-9-T1,Run pytest and publish JUnit,ERS-DEVOPS,ERS-9,Publish automated test report,,,High,Member 1
+Task,ERS-9-T2,Add health endpoint,ERS-DEVOPS,ERS-9,Support deployment readiness,,,High,Member 1
+Story,ERS-10,CI/CD deployment,ERS-DEVOPS,,As a team I can build and deploy a versioned release,Jenkins builds pushes and deploys a tagged image,5,High,Member 1
+Task,ERS-10-T1,Build Docker image,ERS-DEVOPS,ERS-10,Build v1.0 build image,,,High,Member 1
+Task,ERS-10-T2,Push to Docker Hub,ERS-DEVOPS,ERS-10,Push version and latest tags,,,High,Member 1
+Task,ERS-10-T3,Deploy to Kubernetes,ERS-DEVOPS,ERS-10,Apply manifests and verify rollout,,,High,Member 1

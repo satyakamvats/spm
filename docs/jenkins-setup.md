@@ -1,40 +1,93 @@
-# Jenkins Setup for ABL 1
+# Jenkins Setup and CI/CD Pipeline
 
-Jenkins is run in Docker with the official JDK 21 image. This avoids a host Java-version dependency and keeps the CI/CD environment reproducible.
+## 1. Jenkins Environment
 
-## Start Jenkins
+- Jenkins URL: http://localhost:8081
+- Jenkins Version: 2.580.3
+- Pipeline Job: `ERS-Pipeline`
+- Agent Name: `ers-windows-docker`
+- Agent Workspace: `C:\Jenkins\agent`
+- Java: Eclipse Temurin 21
+- Docker Desktop: Windows host with Linux containers
+- Kubernetes: Local Minikube cluster
 
-From the repository root, run `docker compose -f docker-compose.jenkins.yml build`, then `docker compose -f docker-compose.jenkins.yml up -d`, then `docker logs ers-jenkins`.
+The Jenkins controller manages the pipeline, while build and deployment operations execute on the Windows agent.
 
-Open `http://localhost:8081`. Retrieve the initial password with `docker exec ers-jenkins bash -c "cat /var/jenkins_home/secrets/initialAdminPassword"`.
+## 2. Pipeline Configuration
 
-## Plugins
+- Repository: https://github.com/satyakamvats/spm
+- Branch configured: `*/main`
+- Pipeline script: `Jenkinsfile`
+- Build trigger: SCM polling
 
-Install Pipeline, Git, GitHub Integration, Credentials Binding, JUnit and HTML Publisher. Docker Pipeline may also be installed for improved Docker UI integration.
+## 3. Jenkins Credentials
 
-## Credentials and job
+| Credential ID | Purpose |
+|---|---|
+| `dockerhub-creds` | Docker Hub authentication |
+| `event-registration-secret-key` | Application secret key |
 
-1. Create a username/password credential with ID `dockerhub-creds`.
-2. Set the Jenkins global variable `DOCKERHUB_USERNAME` to the Docker Hub namespace.
-3. Create a Pipeline job from the GitHub repository.
-4. Set the script path to `Jenkinsfile`.
-5. Use the `develop` branch for integration builds.
-6. Enable GitHub hook trigger for GITScm polling.
+Credentials are stored in Jenkins Credentials rather than hardcoded in the repository.
 
-The controller container does not mount the Docker socket and does not run as root. Pipeline work runs on a labeled Windows agent named `ers-windows-docker`, which uses the normal user's Docker Desktop, Python and kubectl permissions.
+## 4. Pipeline Stages
 
-## GitHub webhook
+1. Checkout source code from GitHub.
+2. Create Python virtual environment and install dependencies.
+3. Run automated tests using pytest.
+4. Publish JUnit test results and archive coverage output.
+5. Build versioned and latest Docker images.
+6. Push images to Docker Hub.
+7. Configure Kubernetes application secrets.
+8. Apply Kubernetes ConfigMap, PVC, Deployment and Service.
+9. Verify deployment rollout.
 
-In GitHub, open Settings, Webhooks, Add webhook. Set the Jenkins webhook URL, choose application/json, enable push and pull-request events, and save. The Jenkins job must have the GitHub hook trigger enabled.
+## 5. Verified Execution
 
-## Pipeline stages
+Jenkins Build #3 completed successfully.
 
-The pipeline shows Checkout, Install/Build, Test, Docker Build, Push to Docker Hub and Deploy. The image tag is `v1.0.<BUILD_NUMBER>`.
+Verified results:
+- Python dependencies installed.
+- Automated tests: 4 passed.
+- JUnit test report generated.
+- Coverage report generated and archived.
+- Docker image built and pushed.
+- Kubernetes resources applied.
+- Deployment rollout successful.
 
-Run Checkout, Install/Build and Test first. Enable Docker Build, Push and Deploy after the credentials and agent access are confirmed.
+Docker image:
+`satyakamvats26/department-event-registration:v1.0.3`
 
-## Troubleshooting
+## 6. Kubernetes Verification
 
-- If Docker permission fails, restart Docker Desktop and recreate the Jenkins container.
-- If kubectl cannot reach Minikube, verify the mounted kubeconfig and that the cluster is running.
-- If a Docker socket mount is unavailable on a particular Windows installation, run Jenkins with a dedicated Docker-capable agent and document that agent in the report.
+The deployment was verified using:
+
+```powershell
+kubectl get pods -o wide
+kubectl get deployments
+kubectl get services
+kubectl get pvc
+```
+
+The application deployment reached the Ready state, and its persistent volume claim was Bound.
+
+## 7. Deployment Environment
+
+The application is deployed to a local Minikube Kubernetes cluster running on the development machine. This demonstrates container orchestration and automated deployment, but is not a public-cloud deployment.
+
+## 8. Troubleshooting
+
+- Verify Docker Desktop is running before building images.
+- Ensure the Windows Jenkins agent is connected.
+- Verify Python, Docker and kubectl are available to the agent.
+- Ensure Minikube is running before deployment.
+- Check Jenkins credentials if Docker Hub authentication fails.
+- Inspect pod logs and rollout status if Kubernetes deployment fails.
+
+Useful commands:
+
+```powershell
+kubectl get pods
+kubectl rollout status deployment/event-registration
+kubectl logs deployment/event-registration
+docker images
+```

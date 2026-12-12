@@ -100,7 +100,7 @@ User "1" -- "many" Notification
 node "Student Browser" as browser
 node "Jenkins CI/CD" as jenkins
 node "Docker Hub" as registry
-node "Minikube / Cloud Kubernetes" as cluster {
+node "Local Minikube Kubernetes Cluster" as cluster {
   component "event-registration Deployment" as app
   component "Service" as service
   database "SQLite volume" as db

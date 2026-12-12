@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="d4FS_5wN_GmFaBqgNPts">
+    <mxGraphModel dx="2297" dy="1600" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="esw568URJuUP3CrDGtqG-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=13;fontColor=#1B1F24;" value="&lt;div&gt;&lt;font style=&quot;font-size: 22px;&quot;&gt;&lt;b&gt;DEPARTMENT EVENT REGISTRATION SYSTEM&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 22px;&quot;&gt;&lt;b&gt;USER STORY MAP&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="62" width="515" x="-131" y="-74" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-10" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;ul&gt;&lt;li&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Sprint 1 – Core Application&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+          <mxGeometry height="68" width="267" x="-586" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-12" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;ul&gt;&lt;li&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Sprint 2 - Integration &amp;amp; Deployment&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+          <mxGeometry height="68" width="335" x="-593" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#3700CC;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#ffffff;fillColor=light-dark(#6A00FF,#9933FF);glass=0;fontStyle=1" value="&lt;p&gt;Register for an event&lt;/p&gt;" vertex="1">
+          <mxGeometry height="29.5" width="145" x="86" y="215.25" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#3700CC;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#ffffff;fillColor=light-dark(#6A00FF,#9933FF);glass=0;fontStyle=1" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;View confirmation notifications&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="59" width="145" x="258" y="215.25" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#3700CC;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#ffffff;fillColor=light-dark(#6A00FF,#9933FF);glass=0;fontStyle=1" value="Attendee list and CSV export" vertex="1">
+          <mxGeometry height="59" width="145" x="426" y="215.25" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#3700CC;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#ffffff;fillColor=light-dark(#6A00FF,#9933FF);glass=0;fontStyle=1" value="Automated tests and health check" vertex="1">
+          <mxGeometry height="46" width="145" x="589" y="215.25" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#3700CC;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#ffffff;fillColor=light-dark(#6A00FF,#9933FF);glass=0;fontStyle=1" value="&lt;p&gt;Unregister from an event&lt;/p&gt;" vertex="1">
+          <mxGeometry height="39" width="145" x="86" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#3700CC;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#ffffff;fillColor=light-dark(#6A00FF,#9933FF);glass=0;fontStyle=1" value="&lt;p&gt;CI/CD deployment&lt;/p&gt;" vertex="1">
+          <mxGeometry height="24" width="144" x="589" y="274.25" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#001DBC;strokeWidth=1;arcSize=18;fontSize=16;fontColor=#ffffff;fillColor=#0050ef;glass=0;" value="&lt;span&gt;&lt;b&gt;Access &amp;amp; Discover&lt;/b&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="55" width="150" x="-253" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#001DBC;strokeWidth=1;arcSize=18;fontSize=16;fontColor=#ffffff;fillColor=#0050ef;glass=0;" value="&lt;b&gt;&lt;font&gt;Manage Events&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="150" x="-85" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#001DBC;strokeWidth=1;arcSize=18;fontSize=16;fontColor=#ffffff;fillColor=#0050ef;glass=0;" value="&lt;b&gt;&lt;font&gt;Register&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="150" x="82" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#001DBC;strokeWidth=1;arcSize=18;fontSize=16;fontColor=#ffffff;fillColor=#0050ef;glass=0;" value="&lt;b&gt;&lt;font&gt;Receive Confirmation&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="150" x="250" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#001DBC;strokeWidth=1;arcSize=18;fontSize=16;fontColor=#ffffff;fillColor=#0050ef;glass=0;" value="&lt;b&gt;&lt;font&gt;Manage Attendance&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="150" x="417" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#001DBC;strokeWidth=1;arcSize=18;fontSize=16;fontColor=#ffffff;fillColor=#0050ef;glass=0;" value="&lt;b&gt;&lt;font&gt;Deploy &amp;amp; Maintain&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="150" x="578" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#006EAF;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#ffffff;fillColor=#1ba1e2;glass=0;fontStyle=1" value="&lt;p&gt;Signup and login&lt;/p&gt;" vertex="1">
+          <mxGeometry height="24" width="145" x="-250.5" y="107" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#006EAF;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#ffffff;fillColor=#1ba1e2;glass=0;fontStyle=1" value="&lt;p&gt;Create and edit events&lt;/p&gt;" vertex="1">
+          <mxGeometry height="24" width="150" x="-84" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#006EAF;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#ffffff;fillColor=#1ba1e2;glass=0;fontStyle=1" value="&lt;p&gt;Role authorization&lt;/p&gt;" vertex="1">
+          <mxGeometry height="24" width="145" x="-253" y="139" as="geometry" />
+        </mxCell>
+        <mxCell id="esw568URJuUP3CrDGtqG-23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#006EAF;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#ffffff;fillColor=#1ba1e2;glass=0;fontStyle=1" value="&lt;p&gt;Browse and cancel events&lt;/p&gt;" vertex="1">
+          <mxGeometry height="34" width="150" x="-84" y="145" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
