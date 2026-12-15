@@ -25,7 +25,11 @@ def valid_event(data):
 @bp.get("/")
 def list_events():
     events = get_db().execute("SELECT e.*, u.name organizer, (SELECT COUNT(*) FROM registrations r WHERE r.event_id=e.id) attendee_count FROM events e JOIN users u ON u.id=e.organizer_id ORDER BY event_date").fetchall()
-    return render_template("events/list.html", events=events)
+    registered_event_ids = set()
+    user = current_user()
+    if user and user["role"] == "student":
+        registered_event_ids = {row[0] for row in get_db().execute("SELECT event_id FROM registrations WHERE student_id=?", (user["id"],)).fetchall()}
+    return render_template("events/list.html", events=events, registered_event_ids=registered_event_ids)
 
 
 @bp.route("/events/new", methods=("GET", "POST"))
