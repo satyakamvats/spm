@@ -39,6 +39,12 @@ def valid_event(data):
         errors["description"] = "Add a short description for attendees."
     if not data["venue"]:
         errors["venue"] = "Enter where the event will take place."
+    if len(data["title"]) > 120:
+        errors["title"] = "Event titles must be 120 characters or fewer."
+    if len(data["description"]) > 2000:
+        errors["description"] = "Descriptions must be 2,000 characters or fewer."
+    if len(data["venue"]) > 160:
+        errors["venue"] = "Venue names must be 160 characters or fewer."
 
     if data["seat_limit"] is None:
         errors["seat_limit"] = "Enter a whole number of seats."
@@ -49,7 +55,7 @@ def valid_event(data):
     for field, label in (("event_date", "event date"), ("registration_deadline", "registration deadline")):
         if data[field]:
             try:
-                parsed = datetime.fromisoformat(data[field])
+                parsed = datetime.strptime(data[field], "%Y-%m-%dT%H:%M")
                 if field == "event_date":
                     event_date = parsed
                 else:

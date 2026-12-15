@@ -61,6 +61,20 @@ def test_deadline_after_event_is_rejected(client, app):
     assert b"Registration must close at or before the event starts." in response.data
 
 
+def test_event_fields_are_limited_and_datetime_format_is_checked(client, app):
+    create_user(app, "Organizer", "organizer@example.com", "organizer")
+    login(client, "organizer@example.com")
+
+    response = client.post(
+        "/events/new",
+        data=event_payload(title="T" * 121, event_date="2030-01-01"),
+    )
+
+    assert response.status_code == 400
+    assert b"Event titles must be 120 characters or fewer." in response.data
+    assert b"Enter a valid event date." in response.data
+
+
 def test_event_edit_validation_preserves_submitted_changes(client, app):
     create_user(app, "Organizer", "organizer@example.com", "organizer")
     login(client, "organizer@example.com")
