@@ -1,3 +1,56 @@
 {% extends 'base.html' %}
 {% block title %}{{ 'Edit event' if event else 'Create event' }}{% endblock %}
-{% block content %}<section class="form-page"><div class="page-intro"><div><div class="eyebrow">EVENT MANAGEMENT</div><h1>{{ 'Edit event' if event else 'Create a new event' }}</h1><p>{{ 'Keep the details fresh so students always know what to expect.' if event else 'Give your department community something worth showing up for.' }}</p></div><a class="quiet-link" href="{{ url_for('events.list_events') }}">← Back to events</a></div><div class="form-layout"><form method="post" class="card form-card styled-form" data-validate><div class="form-section-title"><span>01</span><div><h2>Event information</h2><p>Tell students what this event is about.</p></div></div><label>Event title<input name="title" value="{{ event['title'] if event else '' }}" placeholder="e.g. Open Source Sprint" required><small class="field-error"></small></label><label>Description<textarea name="description" placeholder="Share a short, inviting description..." required>{{ event['description'] if event else '' }}</textarea><small class="field-error"></small></label><div class="two-col"><label>Venue<input name="venue" value="{{ event['venue'] if event else '' }}" placeholder="e.g. Seminar Hall 2" required><small class="field-error"></small></label><label>Seat limit<input type="number" name="seat_limit" min="1" value="{{ event['seat_limit'] if event else 50 }}" required><small class="field-error"></small></label></div><div class="form-section-title separated"><span>02</span><div><h2>Schedule</h2><p>Set the event time and registration cut-off.</p></div></div><div class="two-col"><label>Event date and time<input type="datetime-local" name="event_date" value="{{ event['event_date'] if event else '' }}" required><small class="field-error"></small></label><label>Registration deadline<input type="datetime-local" name="registration_deadline" value="{{ event['registration_deadline'] if event else '' }}" required><small class="field-error"></small></label></div><div class="form-actions"><a class="button button-ghost" href="{{ url_for('events.list_events') }}">Cancel</a><button class="button button-primary" type="submit">{{ 'Save changes' if event else 'Publish event' }} <span>→</span></button></div></form><aside class="form-aside"><div class="preview-card"><span class="preview-spark">✦</span><div class="eyebrow">A good event starts here</div><h3>Make the details feel clear and welcoming.</h3><p>Use a specific title, a useful description and a venue students can find easily.</p><div class="preview-line"><span>✓</span> Keep the deadline before the event</div><div class="preview-line"><span>✓</span> Leave room for the people who matter</div></div><div class="tip-card"><span>⌁</span><p>Changes are reflected immediately on the event board.</p></div></aside></div></section>{% endblock %}
+{% block content %}
+<section class="form-page">
+  <div class="page-intro">
+    <div>
+      <div class="eyebrow">EVENT MANAGEMENT</div>
+      <h1>{{ 'Edit event' if event else 'Create a new event' }}</h1>
+      <p>{{ 'Keep the details fresh so students always know what to expect.' if event else 'Give your department community something worth showing up for.' }}</p>
+    </div>
+    <a class="quiet-link" href="{{ url_for('events.list_events') }}">&larr; Back to events</a>
+  </div>
+  <div class="form-layout">
+    <form method="post" class="card form-card styled-form" data-validate novalidate>
+      <div class="form-section-title"><span>01</span><div><h2>Event information</h2><p>Tell students what this event is about.</p></div></div>
+      <label for="event-title">Event title
+        <input id="event-title" name="title" value="{{ form_data['title'] }}" placeholder="e.g. Open Source Sprint" maxlength="120" required aria-describedby="title-error" aria-invalid="{{ 'true' if errors.get('title') else 'false' }}">
+        <small class="field-error" id="title-error">{{ errors.get('title', '') }}</small>
+      </label>
+      <label for="event-description">Description
+        <textarea id="event-description" name="description" placeholder="Share a short, inviting description..." maxlength="2000" required aria-describedby="description-error" aria-invalid="{{ 'true' if errors.get('description') else 'false' }}">{{ form_data['description'] }}</textarea>
+        <small class="field-error" id="description-error">{{ errors.get('description', '') }}</small>
+      </label>
+      <div class="two-col">
+        <label for="event-venue">Venue
+          <input id="event-venue" name="venue" value="{{ form_data['venue'] }}" placeholder="e.g. Seminar Hall 2" maxlength="160" required aria-describedby="venue-error" aria-invalid="{{ 'true' if errors.get('venue') else 'false' }}">
+          <small class="field-error" id="venue-error">{{ errors.get('venue', '') }}</small>
+        </label>
+        <label for="seat-limit">Seat limit
+          <input id="seat-limit" type="number" name="seat_limit" min="1" step="1" value="{{ form_data['seat_limit'] }}" required aria-describedby="seat-limit-error" aria-invalid="{{ 'true' if errors.get('seat_limit') else 'false' }}">
+          <small class="field-error" id="seat-limit-error">{{ errors.get('seat_limit', '') }}</small>
+        </label>
+      </div>
+      <div class="form-section-title separated"><span>02</span><div><h2>Schedule</h2><p>Set the event time and registration cut-off.</p></div></div>
+      <div class="two-col">
+        <label for="event-date">Event date and time
+          <input id="event-date" type="datetime-local" name="event_date" value="{{ form_data['event_date'] }}" required aria-describedby="event-date-error" aria-invalid="{{ 'true' if errors.get('event_date') else 'false' }}">
+          <small class="field-error" id="event-date-error">{{ errors.get('event_date', '') }}</small>
+        </label>
+        <label for="registration-deadline">Registration deadline
+          <input id="registration-deadline" type="datetime-local" name="registration_deadline" value="{{ form_data['registration_deadline'] }}" required aria-describedby="registration-deadline-error" aria-invalid="{{ 'true' if errors.get('registration_deadline') else 'false' }}">
+          <small class="field-error" id="registration-deadline-error">{{ errors.get('registration_deadline', '') }}</small>
+        </label>
+      </div>
+      <div class="form-actions">
+        <a class="button button-ghost" href="{{ url_for('events.list_events') }}">Discard changes</a>
+        <button class="button button-primary" type="submit">{{ 'Save changes' if event else 'Publish event' }} <span>&rarr;</span></button>
+      </div>
+    </form>
+    <aside class="form-aside">
+      <div class="preview-card"><span class="preview-spark">&#10022;</span><div class="eyebrow">A good event starts here</div><h3>Make the details feel clear and welcoming.</h3><p>Use a specific title, a useful description and a venue students can find easily.</p><div class="preview-line"><span>&#10003;</span> Keep the deadline before the event</div><div class="preview-line"><span>&#10003;</span> Leave room for the people who matter</div></div>
+      <div class="tip-card"><span>&#9201;</span><p>Changes appear on the event board as soon as you save.</p></div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
