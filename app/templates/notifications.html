@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<section class="dashboard-page">
+  <div class="page-intro">
+    <div>
+      <div class="eyebrow">YOUR ACTIVITY</div>
+      <h1>Notifications</h1>
+      <p>Important updates about your event registrations.</p>
+    </div>
+    <a class="button button-ghost" href="{{ url_for('events.list_events') }}">← Explore events</a>
+  </div>
+
+  {% if notifications %}
+    <div class="table-card notification-list">
+      <div class="table-heading">
+        <div>
+          <h2>Recent updates</h2>
+          <p>Your registration confirmations appear here.</p>
+        </div>
+        <span class="status-pill status-open">{{ notifications|length }} update{{ '' if notifications|length == 1 else 's' }}</span>
+      </div>
+      <div class="notification-items">
+        {% for notification in notifications %}
+          <article class="notification-item">
+            <span class="stat-icon green">✓</span>
+            <div>
+              <strong>{{ notification['message'] }}</strong>
+              <span>{{ notification['created_at'] }}</span>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">✦</div>
+      <h3>No notifications yet</h3>
+      <p>When you register for an event, your confirmation will appear here.</p>
+      <a class="button button-primary" href="{{ url_for('events.list_events') }}">Browse events</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

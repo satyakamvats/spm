@@ -1,5 +1,5 @@
 from datetime import datetime
-from flask import Blueprint, flash, redirect, url_for
+from flask import Blueprint, flash, redirect, render_template, url_for
 from .auth import current_user, login_required
 from .db import get_db
 
@@ -33,4 +33,4 @@ def unregister(event_id):
 @login_required
 def notifications():
     rows = get_db().execute("SELECT * FROM notifications WHERE user_id=? ORDER BY created_at DESC", (current_user()["id"],)).fetchall()
-    return "<h1>Notifications</h1>" + "".join(f"<p>{r['message']} ({r['created_at']})</p>" for r in rows)
+    return render_template("notifications.html", notifications=rows)
