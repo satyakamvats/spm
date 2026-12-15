@@ -31,3 +31,26 @@ def test_organizer_can_export_csv_but_student_cannot(app, client):
     with app.app_context(): org=get_db().execute("SELECT id FROM users WHERE email='org@example.com'").fetchone()[0]
     event_id=make_event(app,org); login(client,"stu@example.com"); assert client.get(f"/events/{event_id}/attendees.csv").status_code == 302
     login(client,"org@example.com"); assert client.get(f"/events/{event_id}/attendees.csv").mimetype == "text/csv"
+
+
+def test_unregister_is_confirmed_and_idempotent(app, client):
+    create_user(app, "Org", "org@example.com", "organizer")
+    create_user(app, "Stu", "stu@example.com")
+    with app.app_context():
+        org = get_db().execute("SELECT id FROM users WHERE email='org@example.com'").fetchone()[0]
+    event_id = make_event(app, org)
+    login(client, "stu@example.com")
+    client.post(f"/events/{event_id}/register")
+
+    removed = client.post(f"/events/{event_id}/unregister", follow_redirects=True)
+    assert b"registration was cancelled" in removed.data
+    assert b"cancelled" in client.get("/notifications").data
+    duplicate = client.post(f"/events/{event_id}/unregister", follow_redirects=True)
+    assert b"not registered" in duplicate.data
+
+
+def test_notification_empty_state_and_event_missing(app, client):
+    create_user(app, "Stu", "stu@example.com")
+    login(client, "stu@example.com")
+    assert b"all caught up" in client.get("/notifications").data
+    assert client.post("/events/999/unregister").status_code == 404

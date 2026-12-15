@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<section class="notifications-page">
+  <div class="page-intro">
+    <div class="eyebrow">YOUR UPDATES</div>
+    <h1>Notifications</h1>
+    <p>Registration confirmations and event updates will appear here.</p>
+  </div>
+  {% if notifications %}
+    <ol class="notification-list">
+      {% for notification in notifications %}
+        <li class="notification-card"><span class="notification-mark" aria-hidden="true">✓</span><div><p>{{ notification['message'] }}</p><time>{{ notification['created_at'] }}</time></div></li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <div class="empty-state notification-empty"><span class="empty-icon" aria-hidden="true">✦</span><h2>You're all caught up</h2><p>When you register for an event, your confirmation will show here.</p></div>
+  {% endif %}
+</section>
+{% endblock %}
