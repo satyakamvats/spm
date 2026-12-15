@@ -26,24 +26,48 @@
   document.querySelectorAll('[data-validate]').forEach(form => {
     form.addEventListener('submit', event => {
       let valid = true;
-      form.querySelectorAll('input[required], textarea[required]').forEach(input => {
+      const fields = Array.from(form.querySelectorAll('input[required], textarea[required]'));
+      fields.forEach(input => {
         const error = input.parentElement.querySelector('.field-error');
         input.classList.remove('has-error');
         if (error) error.textContent = '';
-        if (!input.value.trim() || (input.type === 'password' && input.value.length < 6)) {
+        input.setAttribute('aria-invalid', 'false');
+        let message = '';
+        if (!input.value.trim()) message = 'This field is required.';
+        else if (input.type === 'password' && input.value.length < 6) message = 'Use at least 6 characters.';
+        else if (input.type === 'number' && (!Number.isInteger(Number(input.value)) || Number(input.value) < Number(input.min || 0))) message = 'Enter a whole number of seats (at least 1).';
+        else if (input.type === 'datetime-local' && Number.isNaN(Date.parse(input.value))) message = 'Enter a valid date and time.';
+        if (message) {
           valid = false;
           input.classList.add('has-error');
-          if (error) error.textContent = input.type === 'password' ? 'Use at least 6 characters.' : 'This field is required.';
+          input.setAttribute('aria-invalid', 'true');
+          if (error) error.textContent = message;
         }
       });
+      const eventDate = form.querySelector('[name="event_date"]');
+      const deadline = form.querySelector('[name="registration_deadline"]');
+      if (eventDate?.value && deadline?.value && Date.parse(deadline.value) > Date.parse(eventDate.value)) {
+        valid = false;
+        deadline.classList.add('has-error');
+        deadline.setAttribute('aria-invalid', 'true');
+        const error = deadline.parentElement.querySelector('.field-error');
+        if (error) error.textContent = 'Registration must close at or before the event starts.';
+      }
+      const firstInvalid = fields.find(input => input.getAttribute('aria-invalid') === 'true');
+      firstInvalid?.focus();
       if (!valid) event.preventDefault();
     });
   });
+
+  document.querySelectorAll('form[data-confirm]').forEach(form => form.addEventListener('submit', event => {
+    if (!window.confirm(form.dataset.confirm)) event.preventDefault();
+  }));
 
   const cards = Array.from(document.querySelectorAll('[data-event-card]'));
   const grid = document.querySelector('[data-event-grid]');
   const search = document.querySelector('[data-event-search]');
   const category = document.querySelector('[data-category-filter]');
+  const status = document.querySelector('[data-status-filter]');
   const sort = document.querySelector('[data-sort-events]');
   const noResults = document.querySelector('[data-no-results]');
 
@@ -54,9 +78,10 @@
     const chosen = category?.value || 'all';
     const sortBy = sort?.value || 'date';
     const visible = cards.filter(card => {
-      const matchesText = !query || `${card.dataset.title} ${card.dataset.venue}`.includes(query);
-      const matchesCategory = chosen === 'all' || cardCategory(card).includes(chosen);
-      return matchesText && matchesCategory;
+      const matchesText = !query || `${card.dataset.title} ${card.dataset.venue} ${card.dataset.organizer} ${card.dataset.description}`.includes(query);
+      const matchesCategory = chosen === 'all' || card.dataset.category === chosen;
+      const matchesStatus = !status || status.value === 'all' || card.dataset.status === status.value;
+      return matchesText && matchesCategory && matchesStatus;
     });
     visible.sort((a, b) => {
       if (sortBy === 'title') return a.dataset.title.localeCompare(b.dataset.title);
@@ -67,8 +92,8 @@
     cards.forEach(card => card.hidden = !visible.includes(card));
     if (noResults) noResults.hidden = visible.length !== 0;
   }
-  [search, category, sort].forEach(control => control?.addEventListener('input', renderEvents));
-  document.querySelector('[data-clear-filters]')?.addEventListener('click', () => { if (search) search.value = ''; if (category) category.value = 'all'; renderEvents(); });
+  [search, category, status, sort].forEach(control => control?.addEventListener('input', renderEvents));
+  document.querySelector('[data-clear-filters]')?.addEventListener('click', () => { if (search) search.value = ''; if (category) category.value = 'all'; if (status) status.value = 'all'; renderEvents(); });
   renderEvents();
 
   document.querySelectorAll('[data-event-card]').forEach(card => {
